@@ -1,0 +1,15 @@
+{
+  "name": "task2code",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "tick": "node src/cli.js tick",
+    "kontrol": "node src/cli.js kontrol",
+    "durum": "node src/cli.js durum",
+    "test": "node --test"
+  },
+  "dependencies": { "yaml": "^2.6.0" }
+}

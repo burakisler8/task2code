@@ -1,0 +1,53 @@
+# Otomasyon ayarları. Her turda yeniden okunur; değişiklik için yeniden kurulum gerekmez.
+
+# workRoot: C:/ai-work   # repo kopyaları, analizler, durum ve loglar (varsayılan: Windows'ta C:/ai-work, diğerlerinde ~/ai-work)
+# lang: tr               # tr | en: botun yazdığı dil
+# Ek özellikler (notify, preview, sandbox): docs/ozellikler.md
+dryRun: true             # true: hiçbir yere yazmaz, yalnızca sıradaki işi gösterir
+
+# Todo sütunu ne zaman kontrol edilsin?
+todoCheck:
+  at: ["09:00"]          # belirli saatler
+  # every: "1h"          # ya da düzenli aralık: "30m", "2h"
+  # between: ["09:00", "18:00"]
+  days: [mon, tue, wed, thu, fri]
+
+merge:
+  freezeAt: "22:30"      # bu saatten sonra yeni geliştirme başlamaz
+  at: "23:30"            # günlük branch ana branch'e merge edilir
+  mode: auto             # auto: testler yeşilse merge | approval: MR açıp insanı bekler | off
+  waitMinutes: 30        # GitLab pipeline'ı en fazla bu kadar beklenir
+
+# Hangi AI hangi aşamayı yapar: provider = claude | codex | gemini. Kodu bir model yazıp
+# başkası inceleyebilir. model yazılmazsa aracın varsayılanı kullanılır. budgetUsd yalnızca Claude'da uygulanır.
+ai:
+  analyze: { provider: claude, model: opus, budgetUsd: 2 }
+  develop: { provider: claude, model: sonnet, budgetUsd: 6 }
+  review:  { provider: claude, model: opus, budgetUsd: 3 }     # örn. { provider: codex, model: gpt-5 }
+limits: { reviewRounds: 3, testFails: 3, stageMinutes: 45, testMinutes: 30 }
+caveman: [develop]       # kısa konuşma skill'inin açık olduğu aşamalar
+
+# Yukarıdaki her ayar proje içinde ezilebilir. Dilediğin kadar proje eklenebilir.
+projects: []
+
+# Örnek (projects: [] satırını silip aç). Sağlayıcıların tamamı için docs/saglayicilar.md
+# projects:
+#   - id: uygulama
+#     tracker: { type: trello, board: https://trello.com/b/XXXXXXXX/pano-adi }
+#     # tracker: { type: jira, site: https://sirket.atlassian.net, project: PROJ }
+#     # tracker: { type: linear, team: ENG }
+#     repo: https://gitlab.ornek.com/grup/uygulama.git   # GitHub ve Bitbucket adresleri de olur
+#     # gitHost: gitlab                  # sunucu adı tanınmıyorsa: gitlab | github | bitbucket
+#     mainBranch: master
+#     ticketPrefix: TRL                # yalnızca Trello: commit başlığı [TRL-123] ...
+#     mention: kullanici.adi           # task'ı açan bulunamazsa etiketlenecek kişi
+#     # ai: { review: { provider: codex } }   # bu projede review'ı başka bir AI yapsın
+#     # cardLabel: uygulama             # bir panoda birden fazla repo varsa: yalnızca bu etiketli task'lar
+#     lists: { todo: Todo, fix: Fix }  # sütun adları farklıysa
+#     commands:
+#       setup: npm ci                  # günlük branch açılınca bir kez
+#       test: npm test                 # zorunlu
+#       lint: npm run lint
+#       allow: ["npx vitest"]          # Claude'un ek olarak çalıştırabileceği komutlar
+#     merge: { mode: approval }
+#     dryRun: false
